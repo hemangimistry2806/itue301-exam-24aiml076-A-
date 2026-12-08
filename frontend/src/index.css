@@ -17,6 +17,8 @@ button, input, select { font: inherit; }
 .form button, .danger-button { width: fit-content; border: 0; border-radius: 6px; padding: 10px 16px; color: white; background: #1769aa; cursor: pointer; }
 .form small { color: #64748b; }
 .estimate { margin: 0; padding: 12px; background: #eff6ff; border-radius: 6px; font-weight: 700; }
+.filter-label { display: inline-grid; gap: 6px; margin-top: 16px; font-weight: 600; }
+.filter-label select { min-width: 190px; padding: 9px; border: 1px solid #b9c7d8; border-radius: 6px; background: white; }
 .parcel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .card-top h2 { margin: 0; font-size: 1.05rem; }

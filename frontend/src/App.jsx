@@ -11,7 +11,7 @@ import MyParcelsPage from './pages/MyParcelsPage.jsx';
 const AgentPanel = lazy(() => import('./pages/AgentPanel.jsx'));
 
 export default function App() {
-  return <AuthProvider><BrowserRouter><NavBar /><Suspense fallback={<main className="page"><p className="panel">Loading agent panel…</p></main>}>
+  return <AuthProvider><BrowserRouter><NavBar /><Suspense fallback={<main className="page"><p className="panel">Loading agent tools…</p></main>}>
     <Routes>
       <Route path="/" element={<LoginPage />} />
       <Route path="/book" element={<ProtectedRoute><BookParcelPage /></ProtectedRoute>} />

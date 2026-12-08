@@ -1,16 +1,27 @@
-# React + Vite
+# SwiftParcel frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Task 2 adds API integration for parcel listing, cancellation, and booking. Configure `VITE_API_URL` in `.env` to the Task 3 backend origin; copy `.env.example` to `.env` as a starting point. The local value is `http://localhost:5000`. The existing demo login token is frontend-only; authenticated API calls require the backend and a valid token.
 
-Currently, two official plugins are available:
+## Bundle size and lazy loading
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Measured with the same Task 2 source and build configuration. The static comparison was built from a temporary source copy with only the AgentPanel import changed from `React.lazy()` to a static import. Sizes are raw JavaScript bytes from Vite's production build output.
 
-## React Compiler
+| AgentPanel loading mode | Main JavaScript bundle | Size |
+|---|---|---:|
+| Static import (before lazy loading) | `index-B1XYXUAk.js` | 265,548 bytes |
+| `React.lazy()` (after lazy loading) | `index-DTjQTunJ.js` | 267,132 bytes |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The lazy build also emits `AgentPanel-BqKENLyn.js` at 288 bytes. In this small demo the lazy main bundle is 1,584 bytes larger, so the comparison does not show a main-bundle size reduction. Lazy loading still defers fetching the separate AgentPanel chunk until the agent route is opened. Filenames are generated and can change on the next build.
 
-## Expanding the Oxlint configuration
+## Required screenshots
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Production build output showing the separate `AgentPanel-*.js` chunk.
+- Browser DevTools Network with Slow 3G selected, showing that the AgentPanel chunk loads only when `/agent` opens.
+
+## API endpoints
+
+- `GET /api/v1/parcels/my` — fetch current user's parcels.
+- `PATCH /api/v1/parcels/:id/cancel` — cancel a parcel and update it from the response.
+- `POST /api/v1/parcels` — submit a booking and show the returned tracking ID.
+
+All requests use the Bearer token from `AuthContext`. Successful API behavior requires the Task 3 backend to be running and to provide a valid authentication token.
