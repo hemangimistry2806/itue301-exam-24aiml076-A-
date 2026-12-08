@@ -24,3 +24,8 @@ The lazy build also emits `AgentPanel-BqKENLyn.js` (288 bytes) as a separate chu
 
 1. Capture the production build output showing the separate `AgentPanel-*.js` chunk.
 2. In browser DevTools **Network**, select **Slow 3G**, clear the request list, then open `/agent`. Capture the Network panel showing the AgentPanel chunk request when that route opens.
+
+## Task 3: Express REST API
+
+The SwiftParcel API is at Richardson Maturity Model Level 2 because it exposes resource-based URLs and uses HTTP methods and status codes to represent operations and outcomes.
+It does not reach Level 3 because it does not provide hypermedia links that guide clients through available actions.
